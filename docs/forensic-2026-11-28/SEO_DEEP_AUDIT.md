@@ -77,3 +77,10 @@ Fresh URL Inspection on 28 November confirms the homepage indexed and HTTPS. Eng
 Record weekly aggregate counts for incoming WhatsApp messages, qualified quotes and confirmed orders, grouped by product and customer type. Define a qualified wholesale lead using real product need, quantity and serviceable delivery area. Preserve a source attribution question in the private inquiry workflow. Never transmit the message, name, phone or delivery address into GA4.
 
 Ask actual suppliers or distributors for a genuine catalogue reference and website link only where the relationship exists. Confirm legal business identity and applicable buyer-facing terms before adding authoritative directory profiles. Use original approved package photographs and answers drawn from actual customer questions. A paid Search test is an optional future channel with owner-approved spend and qualified-lead measurement, separate from organic indexing.
+
+
+## Follow-up validation
+
+The first deployed follow-up lab run at 22:41 showed mobile performance 97, accessibility 96, LCP 1.5 s, TBT 0 ms and CLS 0. Desktop remained performance 100, accessibility 96, LCP 0.3 s and CLS 0. These are separate runs with normal variation. The small touch-target warning was gone. Additional contrast flags on the header contact action and nested footer text prompted the final color refinements. [Follow-up lab report](https://pagespeed.web.dev/analysis/https-hidayetipirinc-com/p2n5sz6rpd0j1jphrkhiny?form_factor=mobile)
+
+Post-release desktop checks passed on all eight canonical pages with zero horizontal overflow and no broken loaded images. Mobile production layout was observed earlier in the session at 390 px. During a later production recheck the browser viewport override stopped applying and the measured width was 1280 px, so that later attempt is not counted as a new mobile test. The independent mobile Lighthouse run is device-emulated. No product-page field INP is claimed.

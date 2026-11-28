@@ -47,3 +47,22 @@
 .seo-quote-questions > div { margin-block: 20px; }
 .seo-quote-questions dt { font-weight: 700; }
 .seo-quote-questions dd { margin: 6px 0 0; max-width: 68ch; }
+
+.header-whatsapp,
+.button-quiet.general-whatsapp,
+.contact-actions .button-cream.general-whatsapp,
+.mobile-nav a.general-whatsapp {
+  background: #176335;
+  border-color: #176335;
+}
+html[data-theme="dark"] .header-whatsapp { background: #176335; }
+.header-whatsapp:hover,
+.button-quiet.general-whatsapp:hover,
+.contact-actions .button-cream.general-whatsapp:hover,
+.mobile-nav a.general-whatsapp:hover {
+  background: #124d29;
+  border-color: #124d29;
+}
+.site-footer .footer-bottom { color: #505b4c; }
+html[data-theme="dark"] .site-footer .footer-bottom { color: #c6d2c1; }
+.site-footer .footer-bottom span, .site-footer .back-top { color: inherit; }
