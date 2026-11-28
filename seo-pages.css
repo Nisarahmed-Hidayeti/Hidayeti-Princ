@@ -23,3 +23,27 @@
 .analytics-preferences { padding: 12px; max-width: 46rem; margin: 12px auto; }
 .analytics-preferences button { padding: 7px 10px; margin: 4px; }
 @media (max-width: 700px) { .seo-product-detail { grid-template-columns: 1fr; } }
+
+/* Readable contact actions and comfortably spaced links on small screens. */
+.floating-whatsapp, html[data-theme="dark"] .floating-whatsapp {
+  background: #176335;
+  background-image: none;
+  color: #fff;
+}
+.floating-whatsapp:is(:hover, :focus-visible), html[data-theme="dark"] .floating-whatsapp:is(:hover, :focus-visible) { background: #124d29; color: #fff; }
+.footer-bottom .footer-email, .footer-bottom .back-top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.seo-header-inner nav a, .seo-page-footer a, .seo-product-links a {
+  display: inline-block;
+  padding-block: 10px;
+}
+.seo-product-links li { margin-block: 4px; }
+.seo-pack-table { border-collapse: collapse; width: min(100%, 32rem); margin-block: 14px; }
+.seo-pack-table caption { text-align: left; margin-bottom: 8px; }
+.seo-pack-table :is(th, td) { padding: 10px 14px; text-align: left; border-bottom: 1px solid #c9c4b4; }
+.seo-quote-questions > div { margin-block: 20px; }
+.seo-quote-questions dt { font-weight: 700; }
+.seo-quote-questions dd { margin: 6px 0 0; max-width: 68ch; }

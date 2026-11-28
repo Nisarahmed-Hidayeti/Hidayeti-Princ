@@ -36,12 +36,12 @@
       howStepTwoTitle: "Paketinizi seçin", howStepTwoText: "5 kg, 10 kg veya 40 kg seçeneğini açın ve ürünle ilgili bilgileri görüntüleyin.",
       howStepThreeTitle: "WhatsApp'tan sorun", howStepThreeText: "Ürün adı hazır mesajda yer alır. Mesajı kontrol edip gönderin; fiyat ve uygunluk bilgisini doğrudan alın.",
       brandFactOneTitle: "Ürün odaklı yaklaşım", brandFactOneText: "Ürün aileleri ve paket bilgileri kolayca görüntülenebilir.",
-      brandFactTwoTitle: "Açık ürün bilgisi", brandFactTwoText: "Gerçek ürün detayları, teknik bilgiler ve fotoğraflar burada güncellenebilir.",
+      brandFactTwoTitle: "Açık ürün bilgisi", brandFactTwoText: "Ambalaj görsellerini, ürün ailesini ve paket ağırlığını birlikte inceleyebilirsiniz.",
       brandFactThreeTitle: "Doğrudan iletişim", brandFactThreeText: "Fiyat ve ürün soruları doğrudan WhatsApp üzerinden iletilebilir.",
       aboutEyebrow: "MARKAMIZ", aboutTitle: "Hidayeti Prinç'i <em>tanıyın.</em>",
       aboutLead: "Hidayeti Prinç olarak Basmati pirinç ürünlerimizi anlaşılır ürün bilgileri ve farklı paket seçenekleriyle müşterilerimize sunuyoruz.",
       aboutBody: "Hidayeti Prinç ve Buharı Prinç Basmati ürün ailelerini farklı paket boyutlarıyla tek bir katalogda buluşturuyoruz. Güncel fiyat, stok ve teslimat ayrıntıları için WhatsApp üzerinden bizimle iletişime geçebilirsiniz.",
-      aboutCta: "Bize ulaşın", brandCardLabel: "HİDAYETİ PRİNÇ", brandCardLine: "Basmati pirinç üreticisi", brandCardBottom: "BASMATİ · 5 / 10 / 40 KG",
+      aboutCta: "Bize ulaşın", brandCardLabel: "HİDAYETİ PRİNÇ", brandCardLine: "Basmati pirinç ürünleri", brandCardBottom: "BASMATİ · 5 / 10 / 40 KG",
       faqEyebrow: "SIK SORULAN SORULAR", faqTitle: "Aklınızdaki sorulara <em>yanıt bulalım.</em>", faqIntro: "Ürün seçenekleri, fiyat bilgisi ve iletişim süreci hakkında kısa yanıtlar.",
       faqQuestionProducts: "Hangi Basmati pirinç ürünleri mevcut?", faqAnswerProducts: "Hidayeti Prinç 5 ve 10 kg; Buharı Prinç 5, 10 ve 40 kg paketlerde sunuluyor.",
       faqQuestionPrice: "Fiyat bilgisini nasıl alabilirim?", faqAnswerPrice: "İlgilendiğiniz ürünün WhatsApp düğmesine tıklayın. Ürün adı hazır mesaja eklenir; güncel fiyatı sormak için mesajı gönderin.",
@@ -89,12 +89,12 @@
       howStepTwoTitle: "Choose your pack", howStepTwoText: "Choose a 5 kg, 10 kg or 40 kg pack to see its product information.",
       howStepThreeTitle: "Ask on WhatsApp", howStepThreeText: "The product name is included in a draft message. Review and send it to ask directly about pricing and availability.",
       brandFactOneTitle: "Product-focused", brandFactOneText: "Product ranges and pack information are easy to browse.",
-      brandFactTwoTitle: "Clear product details", brandFactTwoText: "Real product details, specifications, and photographs can be updated here.",
+      brandFactTwoTitle: "Clear product details", brandFactTwoText: "View the packaging images, product family and pack weight together.",
       brandFactThreeTitle: "Direct contact", brandFactThreeText: "Product and pricing questions can be sent directly through WhatsApp.",
       aboutEyebrow: "ABOUT THE BRAND", aboutTitle: "Get to know <em>Hidayeti Prinç.</em>",
-      aboutLead: "As a rice manufacturer, Hidayeti Prinç brings its Basmati rice product ranges together with clear information and practical pack options.",
+      aboutLead: "Hidayeti Prinç brings its Basmati rice product ranges together with clear information and practical pack options.",
       aboutBody: "We bring the Hidayeti Prinç and Buharı Prinç Basmati ranges together in one catalogue with multiple pack sizes. Contact us on WhatsApp for current prices, availability, and delivery details.",
-      aboutCta: "Get in touch", brandCardLabel: "HIDAYETI PRINÇ", brandCardLine: "Basmati rice manufacturer", brandCardBottom: "BASMATI · 5 / 10 / 40 KG",
+      aboutCta: "Get in touch", brandCardLabel: "HIDAYETI PRINÇ", brandCardLine: "Basmati rice products", brandCardBottom: "BASMATI · 5 / 10 / 40 KG",
       faqEyebrow: "FREQUENTLY ASKED QUESTIONS", faqTitle: "A few helpful <em>answers.</em>", faqIntro: "Quick answers about product options, pricing, and how to contact us.",
       faqQuestionProducts: "Which Basmati rice products are available?", faqAnswerProducts: "Hidayeti Prinç is available in 5 and 10 kg packs; Buharı Prinç in 5, 10 and 40 kg packs.",
       faqQuestionPrice: "How can I ask about pricing?", faqAnswerPrice: "Click the WhatsApp button on the product you are interested in. The product name is added to a draft message; send it to ask for current pricing.",
@@ -212,13 +212,17 @@
     return ASSET_PREFIX + (window.SEO_IMAGES?.[source]?.[size] || source);
   }
 
+  function normalizeSearch(value) {
+    return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i");
+  }
+
   function renderProducts() {
     if (!Array.isArray(window.PRODUCTS)) return;
-    const query = state.query.trim().toLocaleLowerCase(state.lang === "tr" ? "tr-TR" : "en-US");
+    const query = normalizeSearch(state.query.trim());
     const filtered = PRODUCTS.filter((product) => {
       const matchesFamily = state.family === "all" || product.family === state.family;
       const matchesWeight = state.weight === "all" || product.weight === state.weight;
-      const searchable = [product.name.tr, product.name.en, product.description.tr, product.description.en, product.weight, familyLabel(product), product.category].join(" ").toLocaleLowerCase(state.lang === "tr" ? "tr-TR" : "en-US");
+      const searchable = normalizeSearch([product.name.tr, product.name.en, product.description.tr, product.description.en, product.weight, familyLabel(product), product.category].join(" "));
       return matchesFamily && matchesWeight && (!query || searchable.includes(query));
     });
 
@@ -294,6 +298,7 @@
     if (wSelect) wSelect.setAttribute("aria-label", t("sizeLabel"));
     const searchLabel = document.querySelector(".search-control");
     if (searchLabel) searchLabel.setAttribute("aria-label", t("searchLabel"));
+    document.querySelector(".floating-whatsapp")?.setAttribute("aria-label", t("floatingWhatsapp"));
     updateStaticLinks();
     renderProducts();
   }

@@ -129,7 +129,7 @@ for (const product of products) {
     ? `Aynı ürün ailesinde ${alternatives.map(other => other.weight).join(' ve ')} seçenekleri de bulunur.`
     : '';
   const description = `${name} ambalajını inceleyin. ${familyNote} Güncel fiyatı WhatsApp üzerinden sorun.`.replace(/ +/g, ' ');
-  const schema = { '@type':'Product', name, description:[product.description.tr, familyNote].filter(Boolean).join(". "), image:[absolute(product.image), absolute(product.backImage)], brand:{ '@type':'Brand', name:product.family === 'hidayeti' ? 'Hidayeti Prinç' : 'Buharı Prinç' }, url:absolute(route) };
+  const schema = { '@type':'Product', name, weight: { '@type':'QuantitativeValue', value:parseFloat(product.weight), unitCode:'KGM' }, description:[product.description.tr, familyNote].filter(Boolean).join(". "), image:[absolute(product.image), absolute(product.backImage)], brand:{ '@type':'Brand', name:product.family === 'hidayeti' ? 'Hidayeti Prinç' : 'Buharı Prinç' }, url:absolute(route) };
   const title = `${name.replace(' Basmati · ', ' Basmati Pirinç ')} | ${brand}`;
   const head = meta({title, description, route, image:product.image, schema:[breadcrumb(name,route),schema]});
   write(route.slice(1) + 'index.html', page(head, `    <p class="seo-breadcrumb"><a href="/#products">Ürün kataloğu</a> / ${esc(name)}</p>
@@ -139,10 +139,18 @@ for (const product of products) {
       <div>
         <dl class="seo-specs"><div><dt>Pirinç türü</dt><dd>Basmati</dd></div><div><dt>Ambalaj ağırlığı</dt><dd>${esc(product.weight)}</dd></div></dl>
         ${familyNote ? `<p>${esc(familyNote)}</p>` : ''}
-        <p>Güncel fiyat, stok durumu ve teslimat koşullarını öğrenmek için bize yazın.</p>
+        <p>${esc(product.weight)} paket için güncel fiyat, stok durumu ve teslimat koşullarını öğrenmek üzere bize yazın.</p>
         <a class="button button-dark" data-inquiry="product" href="${esc(whatsapp(`Merhaba, ${name} için güncel fiyat, stok ve teslimat bilgisi alabilir miyim?`))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan fiyat sorun</a>
       </div>
     </div>
+    <h2>Paket adedi ve toplam ağırlık</h2>
+    <table class="seo-pack-table">
+      <caption>${esc(name)} için ağırlık hesabı</caption>
+      <thead><tr><th scope="col">Paket adedi</th><th scope="col">Toplam ağırlık</th></tr></thead>
+      <tbody>${[1, 2, 5].map(count => `<tr><th scope="row">${count} paket</th><td>${parseFloat(product.weight) * count} kg</td></tr>`).join('')}</tbody>
+    </table>
+    <p>Bu tablo ağırlık hesabını gösterir. Minimum alım miktarını ve güncel stok durumunu teklif sırasında sorabilirsiniz.</p>
+    <p><a class="button button-dark" data-inquiry="wholesale" data-item-id="${esc(product.id)}" href="${esc(whatsapp(wholesaleMessage(product)))}" target="_blank" rel="noopener noreferrer">Bu paket için toptan teklif isteyin</a></p>
     <h2>Diğer Basmati paketleri</h2>
     ${links(alternatives.concat(products.filter(other => other.family !== product.family)))}
     <p><a href="/toptan-pirinc/">Toptan alım için teklif isteyin</a></p>`, product.id));
@@ -152,7 +160,8 @@ function wholesaleMessage(product) {
     'Merhaba, Hidayeti Pirinç üzerinden toptan Basmati pirinç teklifi almak istiyorum.',
     'İlgilendiğim ürün: ' + (product?.name.tr || '[ürün / paket]'),
     'İhtiyacım olan miktar: [miktar]',
-    'Teslimat ili: [il]'
+    'Teslimat ili: [il]',
+    'Alım sıklığı (isteğe bağlı): [tek seferlik / düzenli]'
   ].join('\n');
 }
 const wholesaleTitle = 'Toptan Basmati Pirinç';
@@ -173,6 +182,12 @@ write('toptan-pirinc/index.html', page(meta({
     <a class="button button-dark" data-inquiry="wholesale" href="${esc(whatsapp(wholesaleMessage()))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan toptan teklif isteyin</a>
     <h2>Paket seçenekleri</h2>
     <ul class="seo-product-links">${products.map(product => `<li><a class="seo-product-link" data-item-id="${esc(product.id)}" href="${productPath(product)}">${esc(product.name.tr)}</a> · <a data-inquiry="wholesale" data-item-id="${esc(product.id)}" href="${esc(whatsapp(wholesaleMessage(product)))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(product.name.tr + ' için toptan teklif isteyin')}">Teklif isteyin</a></li>`).join('')}</ul>
+    <h2>Teklif öncesinde</h2>
+    <dl class="seo-quote-questions">
+      <div><dt>Hangi paketler var?</dt><dd>Hidayeti ürün ailesinde 5 ve 10 kg, Buharı ürün ailesinde 5, 10 ve 40 kg seçeneklerini inceleyebilirsiniz.</dd></div>
+      <div><dt>Fiyatı nasıl öğrenebilirim?</dt><dd>Ürünü ve toplam ihtiyacınızı seçip WhatsApp’tan teklif isteyin. Güncel fiyat ve stok durumunu doğrudan görüşebilirsiniz.</dd></div>
+      <div><dt>Düzenli alım ve teslimat için ne yazmalıyım?</dt><dd>Talebinize alım sıklığını ve teslimat ilini ekleyebilirsiniz. Teslimat uygunluğunu, süresini ve varsa gönderim ücretini teklif aşamasında sorun.</dd></div>
+    </dl>
     <p>Telefon <a href="tel:+${esc(config.whatsappNumber)}">+${esc(config.whatsappNumber)}</a> · E-posta <a href="mailto:${esc(config.email)}">${esc(config.email)}</a></p>`));
 
 for (const name of existsSync(path('urunler')) ? readdirSync(path('urunler'), { withFileTypes:true }) : []) {
