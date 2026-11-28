@@ -66,3 +66,16 @@ html[data-theme="dark"] .header-whatsapp { background: #176335; }
 .site-footer .footer-bottom { color: #505b4c; }
 html[data-theme="dark"] .site-footer .footer-bottom { color: #c6d2c1; }
 .site-footer .footer-bottom span, .site-footer .back-top { color: inherit; }
+
+html[data-theme="dark"] .button-quiet.general-whatsapp,
+html[data-theme="dark"] .contact-actions .button-cream.general-whatsapp,
+html[data-theme="dark"] .mobile-nav a.general-whatsapp {
+  background: #176335;
+  border-color: #176335;
+}
+html[data-theme="dark"] .button-quiet.general-whatsapp:hover,
+html[data-theme="dark"] .contact-actions .button-cream.general-whatsapp:hover,
+html[data-theme="dark"] .mobile-nav a.general-whatsapp:hover {
+  background: #124d29;
+  border-color: #124d29;
+}
