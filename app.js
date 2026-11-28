@@ -3,6 +3,7 @@
 
   const CONFIG = window.SITE_CONFIG || { whatsappNumber: "905344641463" };
   const PRODUCTS = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+  const productAppearance = (product) => window.PRODUCT_INFORMATION?.families?.[product.family]?.appearance?.[state.lang] || "";
   const ASSET_PREFIX = document.documentElement.dataset.assetPrefix || "";
   const translations = {
     tr: {
@@ -242,6 +243,7 @@
           <span class="product-family">${escapeHtml(familyLabel(product))}</span>
           <h3><a class="seo-product-link" href="/urunler/${escapeHtml(product.slug)}/"${state.lang === "en" ? ' hreflang="tr"' : ""}>${escapeHtml(product.name[state.lang] || product.name.tr)}</a></h3>
           <p class="product-description">${escapeHtml(product.description[state.lang] || product.description.tr)}</p>
+          ${productAppearance(product) ? `<p class="product-description">${escapeHtml(productAppearance(product))}</p>` : ""}
           <div class="product-card-actions">
             <button class="product-details" type="button" data-details="${escapeHtml(product.id)}">${escapeHtml(t("productDetails"))} <span aria-hidden="true">↗</span></button>
             <a class="product-wa" href="${escapeHtml(waUrl(productMessage(product)))}" target="_blank" rel="noopener noreferrer">
@@ -314,6 +316,7 @@
         <span class="product-family">${escapeHtml(familyLabel(product))} · ${escapeHtml(t("basmatiRice"))}</span>
         <h2 id="dialogTitle">${escapeHtml(name)}</h2>
         <p>${escapeHtml(description)}</p>
+        ${productAppearance(product) ? `<p>${escapeHtml(productAppearance(product))}</p>` : ""}
         <p>${escapeHtml(t("packageViewsText"))}</p>
         <div class="dialog-spec"><span>${escapeHtml(t("productWeight"))}</span><strong>${escapeHtml(product.weight)}</strong></div>
         <div class="dialog-spec"><span>${escapeHtml(t("productType"))}</span><strong>${escapeHtml(t("basmatiRice"))}</strong></div>

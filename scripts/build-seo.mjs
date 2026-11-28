@@ -13,6 +13,11 @@ function write(file, value) {
 const window = {};
 vm.runInNewContext(read('data/products.js'), { window });
 const { PRODUCTS: products, SITE_CONFIG: config } = window;
+const information = JSON.parse(read('data/product-information.json'));
+write('data/product-information.js', 'window.PRODUCT_INFORMATION = ' + JSON.stringify(information).replace(/</g, '\\u003c') + ';\n');
+const appearance = (product, lang = 'tr') => information.families[product.family]?.appearance?.[lang] || '';
+const verifiedFields = ['manufacturer', 'origin', 'ingredients', 'storage', 'useCases', 'delivery', 'minimumOrder'];
+const fieldLabels = { manufacturer:'Üretici / dağıtıcı', origin:'Menşe', ingredients:'İçindekiler', storage:'Saklama koşulları', useCases:'Kullanım bilgisi', delivery:'Teslimat koşulları', minimumOrder:'Minimum sipariş' };
 const origin = 'https://hidayetipirinc.com';
 const brand = 'Hidayeti Pirinç';
 const verification = process.env.GOOGLE_SITE_VERIFICATION || '';
@@ -73,7 +78,7 @@ function replaceBlock(html, name, content) {
   return html.replace(pattern, () => `<!-- ${name}:start -->\n${content}\n        <!-- ${name}:end -->`);
 }
 function links(items, lang = 'tr') {
-  return `<ul class="seo-product-links">${items.map(product => `<li><a class="seo-product-link" data-item-id="${esc(product.id)}" href="${productPath(product)}"${lang === 'en' ? ' hreflang="tr"' : ''}>${esc(product.name[lang])}</a> — ${esc(product.description[lang])}</li>`).join('')}</ul>`;
+  return `<ul class="seo-product-links">${items.map(product => `<li><a class="seo-product-link" data-item-id="${esc(product.id)}" href="${productPath(product)}"${lang === 'en' ? ' hreflang="tr"' : ''}>${esc(product.name[lang])}</a> — ${esc(product.description[lang])}${appearance(product,lang) ? ` · ${esc(appearance(product,lang))}` : ''}</li>`).join('')}</ul>`;
 }
 for (const lang of ['tr','en']) {
   const file = lang === 'tr' ? 'index.html' : 'en/index.html';
@@ -129,7 +134,10 @@ for (const product of products) {
     ? `Aynı ürün ailesinde ${alternatives.map(other => other.weight).join(' ve ')} seçenekleri de bulunur.`
     : '';
   const description = `${name} ambalajını inceleyin. ${familyNote} Güncel fiyatı WhatsApp üzerinden sorun.`.replace(/ +/g, ' ');
-  const schema = { '@type':'Product', name, weight: { '@type':'QuantitativeValue', value:parseFloat(product.weight), unitCode:'KGM' }, description:[product.description.tr, familyNote].filter(Boolean).join(". "), image:[absolute(product.image), absolute(product.backImage)], brand:{ '@type':'Brand', name:product.family === 'hidayeti' ? 'Hidayeti Prinç' : 'Buharı Prinç' }, url:absolute(route) };
+  const schema = { '@type':'Product', name, weight: { '@type':'QuantitativeValue', value:parseFloat(product.weight), unitCode:'KGM' }, description:[product.description.tr, appearance(product), familyNote].filter(Boolean).join(". "), image:[absolute(product.image), absolute(product.backImage)], brand:{ '@type':'Brand', name:product.family === 'hidayeti' ? 'Hidayeti Prinç' : 'Buharı Prinç' }, url:absolute(route) };
+  if (appearance(product)) schema.additionalProperty = [{ '@type':'PropertyValue', name:'Görünüm', value:appearance(product) }];
+  const verified = information.products[product.id] || {};
+  for (const key of Object.keys(verified)) if (!verifiedFields.includes(key) || typeof verified[key] !== 'string' || !verified[key].trim()) throw new Error('Invalid verified product field: ' + product.id + '/' + key);
   const title = `${name.replace(' Basmati · ', ' Basmati Pirinç ')} | ${brand}`;
   const head = meta({title, description, route, image:product.image, schema:[breadcrumb(name,route),schema]});
   write(route.slice(1) + 'index.html', page(head, `    <p class="seo-breadcrumb"><a href="/#products">Ürün kataloğu</a> / ${esc(name)}</p>
@@ -137,7 +145,7 @@ for (const product of products) {
     <div class="seo-product-detail">
       <div class="seo-gallery">${imageMarkup(product)}${imageMarkup(product,true)}</div>
       <div>
-        <dl class="seo-specs"><div><dt>Pirinç türü</dt><dd>Basmati</dd></div><div><dt>Ambalaj ağırlığı</dt><dd>${esc(product.weight)}</dd></div></dl>
+        <dl class="seo-specs"><div><dt>Pirinç türü</dt><dd>Basmati</dd></div><div><dt>Ambalaj ağırlığı</dt><dd>${esc(product.weight)}</dd></div>${appearance(product) ? `<div><dt>Görünüm</dt><dd>${esc(appearance(product))}</dd></div>` : ''}${Object.entries(verified).map(([key,value]) => `<div><dt>${esc(fieldLabels[key])}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
         ${familyNote ? `<p>${esc(familyNote)}</p>` : ''}
         <p>${esc(product.weight)} paket için güncel fiyat, stok durumu ve teslimat koşullarını öğrenmek üzere bize yazın.</p>
         <a class="button button-dark" data-inquiry="product" href="${esc(whatsapp(`Merhaba, ${name} için güncel fiyat, stok ve teslimat bilgisi alabilir miyim?`))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan fiyat sorun</a>
