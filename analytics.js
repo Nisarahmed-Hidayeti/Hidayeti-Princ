@@ -86,6 +86,7 @@
     const source_page = location.pathname;
     if (control.matches(".seo-product-link, button[data-details]") && item) {
       send("event", "select_item", { source_page, items: [{ item_id: item }] });
+      if (control.matches("button[data-details]")) send("event", "view_item", { source_page, items: [{ item_id: item }] });
     }
     if (control.hostname === "wa.me") {
       const inquiry_type = control.dataset.inquiry || (item ? "product" : "general");

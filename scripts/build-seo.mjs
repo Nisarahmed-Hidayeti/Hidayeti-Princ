@@ -107,7 +107,7 @@ ${head}
   <script defer src="/data/analytics-config.js"></script>
   <script defer src="/analytics.js"></script>
 </head>
-<body>
+<body${body.includes('sales-mobile-bar') ? ' class="has-inquiry-bar"' : ''}>
   <a class="skip-link" href="#main">İçeriğe geç</a>
   <header class="seo-page-header"><div class="wrap seo-header-inner">
     <a href="/"><img src="/assets/logo.svg" alt="" width="40" height="40"> ${brand}</a>
@@ -126,6 +126,15 @@ function imageMarkup(product, back = false) {
   const variant = variants[image];
   return `<figure><picture>${variant ? `<source type="image/webp" media="(max-width: 700px)" srcset="/${esc(variant.card)}"><source type="image/webp" srcset="/${esc(variant.full)}">` : ''}<img src="/${esc(image)}" alt="${esc(alt)}" width="600" height="780" decoding="async"${back ? ' loading="lazy"' : ' fetchpriority="high"'}></picture><figcaption>${back ? 'Arka yüz' : 'Ön yüz'}</figcaption></figure>`;
 }
+function productMessage(product) {
+  return `Merhaba, ${product.name.tr} için güncel fiyat, stok ve teslimat bilgisi alabilir miyim?\nMiktar (paket / kg): [miktar]\nTeslimat ili: [il]`;
+}
+function contactOptions(product) {
+  return `<nav class="sales-contact-options" aria-label="Diğer iletişim seçenekleri"><a href="tel:+${esc(config.whatsappNumber)}">Telefonla arayın: +${esc(config.whatsappNumber)}</a><a href="mailto:${esc(config.email)}${product ? '?subject=' + encodeURIComponent(product.name.tr) : ''}">E-posta ile sorun</a></nav><p class="sales-expectation">WhatsApp bağlantısı hazır mesajı açar; mesajı WhatsApp’ta ayrıca göndermelisiniz. Bağlantıyı açmak sipariş oluşturmaz.</p>`;
+}
+function mobileBar(product) {
+  return `<nav class="sales-mobile-bar" aria-label="Hızlı iletişim"><a class="button button-dark" data-inquiry="${product ? 'product' : 'wholesale'}"${product ? ` data-item-id="${esc(product.id)}"` : ''} href="${esc(whatsapp(product ? productMessage(product) : wholesaleMessage()))}" target="_blank" rel="noopener noreferrer">${product ? esc(product.weight) + ' · Fiyat sorun' : 'Toptan teklif isteyin'}</a><a class="button sales-call" href="tel:+${esc(config.whatsappNumber)}">Telefonla arayın</a></nav>`;
+}
 for (const product of products) {
   const name = product.name.tr;
   const route = productPath(product);
@@ -143,13 +152,14 @@ for (const product of products) {
   write(route.slice(1) + 'index.html', page(head, `    <p class="seo-breadcrumb"><a href="/#products">Ürün kataloğu</a> / ${esc(name)}</p>
     <h1>${esc(name)}</h1>
     <div class="seo-product-detail">
-      <div class="seo-gallery">${imageMarkup(product)}${imageMarkup(product,true)}</div>
-      <div>
+      <div class="seo-product-summary">
         <dl class="seo-specs"><div><dt>Pirinç türü</dt><dd>Basmati</dd></div><div><dt>Ambalaj ağırlığı</dt><dd>${esc(product.weight)}</dd></div>${appearance(product) ? `<div><dt>Görünüm</dt><dd>${esc(appearance(product))}</dd></div>` : ''}${Object.entries(verified).map(([key,value]) => `<div><dt>${esc(fieldLabels[key])}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
         ${familyNote ? `<p>${esc(familyNote)}</p>` : ''}
         <p>${esc(product.weight)} paket için güncel fiyat, stok durumu ve teslimat koşullarını öğrenmek üzere bize yazın.</p>
-        <a class="button button-dark" data-inquiry="product" href="${esc(whatsapp(`Merhaba, ${name} için güncel fiyat, stok ve teslimat bilgisi alabilir miyim?`))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan fiyat sorun</a>
+        <a class="button button-dark" data-inquiry="product" href="${esc(whatsapp(productMessage(product)))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan fiyat sorun</a>
+        ${contactOptions(product)}
       </div>
+      <div class="seo-gallery">${imageMarkup(product)}${imageMarkup(product,true)}</div>
     </div>
     <h2>Paket adedi ve toplam ağırlık</h2>
     <table class="seo-pack-table">
@@ -161,7 +171,10 @@ for (const product of products) {
     <p><a class="button button-dark" data-inquiry="wholesale" data-item-id="${esc(product.id)}" href="${esc(whatsapp(wholesaleMessage(product)))}" target="_blank" rel="noopener noreferrer">Bu paket için toptan teklif isteyin</a></p>
     <h2>Diğer Basmati paketleri</h2>
     ${links(alternatives.concat(products.filter(other => other.family !== product.family)))}
-    <p><a href="/toptan-pirinc/">Toptan alım için teklif isteyin</a></p>`, product.id));
+    <h2>Fiyat ve teslimat hakkında</h2>
+    <dl class="seo-quote-questions"><div><dt>Teslimat ilime gönderim var mı?</dt><dd>Miktarı ve teslimat ilinizi mesajınıza ekleyin. Teslimat uygunluğunu, süreyi ve varsa gönderim ücretini sipariş öncesinde netleştirin.</dd></div><div><dt>Bu bir sipariş onayı mı?</dt><dd>Hayır. Önce mesajı gönderin; ürün, toplam fiyat, ödeme ve teslimat koşullarını görüşmede netleştirin.</dd></div></dl>
+    <p><a href="/toptan-pirinc/">Toptan alım için teklif isteyin</a></p>
+    ${mobileBar(product)}`, product.id));
 }
 function wholesaleMessage(product) {
   return [
@@ -188,6 +201,7 @@ write('toptan-pirinc/index.html', page(meta({
       <li>Güncel fiyatı, stok durumunu ve teslimat koşullarını WhatsApp üzerinden netleştirin.</li>
     </ol>
     <a class="button button-dark" data-inquiry="wholesale" href="${esc(whatsapp(wholesaleMessage()))}" target="_blank" rel="noopener noreferrer">WhatsApp’tan toptan teklif isteyin</a>
+    ${contactOptions()}
     <h2>Paket seçenekleri</h2>
     <ul class="seo-product-links">${products.map(product => `<li><a class="seo-product-link" data-item-id="${esc(product.id)}" href="${productPath(product)}">${esc(product.name.tr)}</a> · <a data-inquiry="wholesale" data-item-id="${esc(product.id)}" href="${esc(whatsapp(wholesaleMessage(product)))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(product.name.tr + ' için toptan teklif isteyin')}">Teklif isteyin</a></li>`).join('')}</ul>
     <h2>Teklif öncesinde</h2>
@@ -196,7 +210,8 @@ write('toptan-pirinc/index.html', page(meta({
       <div><dt>Fiyatı nasıl öğrenebilirim?</dt><dd>Ürünü ve toplam ihtiyacınızı seçip WhatsApp’tan teklif isteyin. Güncel fiyat ve stok durumunu doğrudan görüşebilirsiniz.</dd></div>
       <div><dt>Düzenli alım ve teslimat için ne yazmalıyım?</dt><dd>Talebinize alım sıklığını ve teslimat ilini ekleyebilirsiniz. Teslimat uygunluğunu, süresini ve varsa gönderim ücretini teklif aşamasında sorun.</dd></div>
     </dl>
-    <p>Telefon <a href="tel:+${esc(config.whatsappNumber)}">+${esc(config.whatsappNumber)}</a> · E-posta <a href="mailto:${esc(config.email)}">${esc(config.email)}</a></p>`));
+    <p>Telefon <a href="tel:+${esc(config.whatsappNumber)}">+${esc(config.whatsappNumber)}</a> · E-posta <a href="mailto:${esc(config.email)}">${esc(config.email)}</a></p>
+    ${mobileBar()}`));
 
 for (const name of existsSync(path('urunler')) ? readdirSync(path('urunler'), { withFileTypes:true }) : []) {
   if (name.isDirectory() && !seen.has(name.name)) {

@@ -79,3 +79,27 @@ html[data-theme="dark"] .mobile-nav a.general-whatsapp:hover {
   background: #124d29;
   border-color: #124d29;
 }
+
+/* Keep inquiry alternatives close to the selected product. */
+.sales-contact-options { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; }
+.sales-contact-options a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
+.sales-expectation { font-size:.875rem; line-height:1.6; color:inherit; }
+.sales-inquiry-help { margin-top:28px; padding:20px; border:1px solid var(--line); border-radius:16px; }
+.sales-inquiry-help h3 { font-size:1.15rem; }
+.sales-inquiry-help p { max-width:70ch; line-height:1.7; }
+.sales-inquiry-help details { border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+.sales-inquiry-help summary { min-height:44px; padding-block:10px; cursor:pointer; }
+.seo-product-detail { grid-template-areas:"gallery summary"; }
+.seo-gallery { grid-area:gallery; }
+.seo-product-summary { grid-area:summary; min-width:0; }
+.sales-mobile-bar { display:none; }
+@media (max-width:700px) {
+  .seo-product-detail { grid-template-areas:"summary" "gallery"; }
+  .has-inquiry-bar { padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .sales-mobile-bar { display:grid; grid-template-columns:1.3fr 1fr; gap:8px; position:fixed; z-index:40; inset:auto 0 0; padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background:var(--paper, #f8f7f2); border-top:1px solid var(--line); box-shadow:0 -4px 20px #00000012; }
+  .sales-mobile-bar .button { min-height:48px; padding:8px; font-size:12px; white-space:normal; text-align:center; }
+  .sales-mobile-bar .sales-call { border:1px solid currentColor; color:var(--ink); }
+}
+@media (max-width:700px) {
+  .product-card-actions .product-details, .product-card-actions .product-wa { min-height:44px; }
+}

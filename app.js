@@ -7,6 +7,12 @@
   const ASSET_PREFIX = document.documentElement.dataset.assetPrefix || "";
   const translations = {
     tr: {
+      inquiryTitle: "Fiyat ve teslimatı birlikte netleştirelim",
+      inquirySteps: "Ürününüzü seçin, miktarı ve teslimat ilinizi yazın. WhatsApp’ta hazır mesajı kontrol edip Gönder’e basın.",
+      inquiryNotice: "Bağlantıyı açmak mesaj göndermez veya sipariş oluşturmaz. Fiyat, stok ve teslimat koşulları görüşmede netleşir.",
+      inquiryAlternative: "WhatsApp kullanmıyor musunuz?", callNow: "Telefonla arayın", emailNow: "E-posta gönderin",
+      deliveryQuestion: "Bulunduğum ile teslimat var mı?", deliveryAnswer: "Teslimat ilinizi ve miktarı paylaşın; uygunluğu, süreyi ve varsa gönderim ücretini sipariş öncesinde sorun.",
+      orderQuestion: "Düğmeye basınca sipariş verilmiş olur mu?", orderAnswer: "Hayır. WhatsApp’ta mesajı ayrıca göndermelisiniz. Ürün, toplam fiyat, ödeme ve teslimat koşulları netleşmeden bu bağlantı bir sipariş onayı değildir.",
       emailLabel: "E-posta", secondaryEmailLabel: "Alternatif e-posta", skip: "İçeriğe geç", brandLine: "BASMATİ PİRİNÇ", navProducts: "Ürünlerimiz", navAbout: "Hakkımızda", navFaq: "SSS", navContact: "İletişim",
       headerWhatsapp: "<svg class='whatsapp-icon' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M20.52 3.48A11.75 11.75 0 0 0 2.03 17.62L.5 23.5l6.02-1.58a11.75 11.75 0 0 0 14-18.44ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.34-.2-3.57.94.95-3.48-.22-.36A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.62-.8-1.87-.89-.25-.1-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.48-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.28s.98 2.64 1.12 2.82c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.52-.32Z' fill='currentColor'/></svg> WhatsApp", floatingWhatsapp: "WhatsApp'tan yazın", mobileWhatsapp: "<svg class='whatsapp-icon' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M20.52 3.48A11.75 11.75 0 0 0 2.03 17.62L.5 23.5l6.02-1.58a11.75 11.75 0 0 0 14-18.44ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.34-.2-3.57.94.95-3.48-.22-.36A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.62-.8-1.87-.89-.25-.1-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.48-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.28s.98 2.64 1.12 2.82c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.52-.32Z' fill='currentColor'/></svg> WhatsApp üzerinden ulaşın",
       heroEyebrow: "HİDAYETİ PRİNÇ · BASMATİ", heroTitle: "Basmati pirinç ürünlerini <em>keşfedin.</em>",
@@ -60,6 +66,12 @@
       themeToDark: "Koyu temaya geç", themeToLight: "Açık temaya geç", pageTitle: "Hidayeti Prinç | Basmati Pirinç Ürünleri", pageDescription: "Hidayeti Prinç Basmati pirinç ürünlerini keşfedin. 5 kg, 10 kg ve 40 kg ürün seçenekleri hakkında bilgi ve fiyat için WhatsApp'tan bize ulaşın."
     },
     en: {
+      inquiryTitle: "Ask about price and delivery",
+      inquirySteps: "Choose your product, add quantity and delivery province, then review the draft in WhatsApp and press Send.",
+      inquiryNotice: "Opening the link does not send a message or place an order. Confirm price, availability and delivery in your conversation.",
+      inquiryAlternative: "Not using WhatsApp?", callNow: "Call us", emailNow: "Send an email",
+      deliveryQuestion: "Can you deliver to my province?", deliveryAnswer: "Share your province and quantity. Ask about coverage, timing and any shipping charge before ordering.",
+      orderQuestion: "Does clicking place an order?", orderAnswer: "No. You still need to send the message in WhatsApp. Confirm the product, total price, payment and delivery terms before an order is agreed.",
       emailLabel: "Email", secondaryEmailLabel: "Alternative email", skip: "Skip to content", brandLine: "BASMATI RICE", navProducts: "Our products", navAbout: "About us", navFaq: "FAQ", navContact: "Contact",
       headerWhatsapp: "<svg class='whatsapp-icon' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M20.52 3.48A11.75 11.75 0 0 0 2.03 17.62L.5 23.5l6.02-1.58a11.75 11.75 0 0 0 14-18.44ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.34-.2-3.57.94.95-3.48-.22-.36A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.62-.8-1.87-.89-.25-.1-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.48-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.28s.98 2.64 1.12 2.82c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.52-.32Z' fill='currentColor'/></svg> WhatsApp", floatingWhatsapp: "Message us on WhatsApp", mobileWhatsapp: "<svg class='whatsapp-icon' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M20.52 3.48A11.75 11.75 0 0 0 2.03 17.62L.5 23.5l6.02-1.58a11.75 11.75 0 0 0 14-18.44ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.34-.2-3.57.94.95-3.48-.22-.36A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.62-.8-1.87-.89-.25-.1-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.48-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.28s.98 2.64 1.12 2.82c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.57.65.21 1.24.18 1.71.11.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.52-.32Z' fill='currentColor'/></svg> Contact us on WhatsApp",
       heroEyebrow: "HIDAYETI PRINÇ · BASMATI", heroTitle: "Discover our <em>Basmati rice.</em>",
@@ -193,7 +205,9 @@
 
   function productMessage(product) {
     const name = product.name[state.lang] || product.name.tr;
-    return `${t("productMessagePrefix")}${name}${t("productMessageSuffix")}`;
+    return `${t("productMessagePrefix")}${name}${t("productMessageSuffix")}` + (state.lang === "tr"
+      ? "\nMiktar (paket / kg): [miktar]\nTeslimat ili: [il]"
+      : "\nQuantity (packs / kg): [quantity]\nDelivery province: [province]");
   }
 
   function familyLabel(product) {
@@ -246,7 +260,7 @@
           ${productAppearance(product) ? `<p class="product-description">${escapeHtml(productAppearance(product))}</p>` : ""}
           <div class="product-card-actions">
             <button class="product-details" type="button" data-details="${escapeHtml(product.id)}">${escapeHtml(t("productDetails"))} <span aria-hidden="true">↗</span></button>
-            <a class="product-wa" href="${escapeHtml(waUrl(productMessage(product)))}" target="_blank" rel="noopener noreferrer">
+            <a class="product-wa" data-inquiry="product" data-item-id="${escapeHtml(product.id)}" href="${escapeHtml(waUrl(productMessage(product)))}" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 3.6A11.7 11.7 0 0 0 2 17.7L.5 23.2l5.6-1.5A11.7 11.7 0 0 0 20.4 3.6ZM12 21a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.3.9.9-3.2-.2-.5A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.1-1.6-.8-1.9-.9-.2-.1-.5-.1-.6.2-.2.2-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.3-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.6-1.4-.8-1.9c-.2-.5-.4-.4-.6-.4H8c-.2 0-.5.1-.7.4-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"/></svg>
               ${escapeHtml(t("productWhatsApp"))}
             </a>
@@ -321,6 +335,8 @@
         <div class="dialog-spec"><span>${escapeHtml(t("productWeight"))}</span><strong>${escapeHtml(product.weight)}</strong></div>
         <div class="dialog-spec"><span>${escapeHtml(t("productType"))}</span><strong>${escapeHtml(t("basmatiRice"))}</strong></div>
         <a class="button button-dark" data-inquiry="product" data-item-id="${escapeHtml(product.id)}" href="${escapeHtml(waUrl(productMessage(product)))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("dialogWhatsapp"))} <span aria-hidden="true">↗</span></a>
+        <p class="sales-expectation">${escapeHtml(t("inquiryNotice"))}</p>
+        <nav class="sales-contact-options" aria-label="${escapeHtml(t('inquiryAlternative'))}"><a href="tel:+${escapeHtml(phone)}">${escapeHtml(t('callNow'))}</a><a href="mailto:${escapeHtml(CONFIG.email)}?subject=${encodeURIComponent(name)}">${escapeHtml(t('emailNow'))}</a></nav>
       </div>`;
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "open");
