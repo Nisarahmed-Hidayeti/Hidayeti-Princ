@@ -103,3 +103,14 @@ html[data-theme="dark"] .mobile-nav a.general-whatsapp:hover {
 @media (max-width:700px) {
   .product-card-actions .product-details, .product-card-actions .product-wa { min-height:44px; }
 }
+
+.sales-pack-guide { margin-bottom:18px; padding:0 16px; border:1px solid var(--line); border-radius:12px; }
+.sales-pack-guide summary { min-height:48px; padding:14px 0; cursor:pointer; font-weight:600; }
+.sales-pack-table-wrap { overflow-x:auto; margin-block:8px; }
+.sales-pack-guide table { width:100%; border-collapse:collapse; line-height:1.6; }
+.sales-pack-guide :is(th,td) { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.sales-pack-guide caption { text-align:left; padding-block:8px; font-weight:600; }
+.sales-pack-guide td:last-child { min-width:120px; }
+.sales-pack-guide p { font-size:.875rem; line-height:1.7; }
+.sales-pack-guide a { min-height:44px; display:inline-flex; align-items:center; padding-inline:3px; }
+@media(max-width:480px) { .sales-pack-guide :is(th,td) { padding:8px 6px; font-size:12px; } .sales-pack-guide td:last-child { min-width:90px; } }

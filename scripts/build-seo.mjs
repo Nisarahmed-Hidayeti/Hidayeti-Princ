@@ -80,12 +80,26 @@ function replaceBlock(html, name, content) {
 function links(items, lang = 'tr') {
   return `<ul class="seo-product-links">${items.map(product => `<li><a class="seo-product-link" data-item-id="${esc(product.id)}" href="${productPath(product)}"${lang === 'en' ? ' hreflang="tr"' : ''}>${esc(product.name[lang])}</a> — ${esc(product.description[lang])}${appearance(product,lang) ? ` · ${esc(appearance(product,lang))}` : ''}</li>`).join('')}</ul>`;
 }
+function packGuide(lang) {
+  const tr = lang === 'tr';
+  const rows = ['hidayeti','buhari'].map(family => {
+    const packs = products.filter(p => p.family === family);
+    return `<tr><th scope="row">${family === 'hidayeti' ? 'Hidayeti' : 'Buharı'}</th><td>${esc(appearance(packs[0],lang))}</td><td>${packs.map(p => `<a class="seo-product-link" data-item-id="${esc(p.id)}" href="${productPath(p)}"${tr ? '' : ' hreflang="tr"'} aria-label="${esc(p.name[lang])}">${esc(p.weight)}</a>`).join(' · ')}</td></tr>`;
+  }).join('');
+  return `<details class="sales-pack-guide">
+    <summary>${tr ? '5, 10 veya 40 kg: Paketleri karşılaştırın' : '5, 10 or 40 kg: Compare the packs'}</summary>
+    <div class="sales-pack-table-wrap" role="region" aria-label="${tr ? 'Ürün ailesi ve paket karşılaştırması' : 'Product family and pack comparison'}" tabindex="0"><table><caption>${tr ? 'Basmati ürün aileleri ve gerçek paket seçenekleri' : 'Basmati product families and actual pack options'}</caption><thead><tr><th scope="col">${tr ? 'Ürün ailesi' : 'Product family'}</th><th scope="col">${tr ? 'Görünüm' : 'Appearance'}</th><th scope="col">${tr ? 'Paketleri inceleyin' : 'Explore packs'}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${tr ? '5 kg × 2 paket = 10 kg; 10 kg × 4 paket = 40 kg. Bu yalnızca ağırlık hesabıdır; fiyat veya minimum alım miktarı değildir. Görünüm farkı, kepek durumu ya da menşe bilgisi yerine geçmez.' : '5 kg × 2 packs = 10 kg; 10 kg × 4 packs = 40 kg. These are weight calculations, not prices or minimum orders. Appearance alone does not establish wholegrain status or origin.'}</p>
+    <p>${tr ? 'Kendi tüketim miktarınızı ve saklama alanınızı düşünün. İlgilendiğiniz paketi açıp miktarı ve teslimat ilinizi paylaşarak güncel fiyatı sorun.' : 'Consider your own usage and storage space. Open the pack you want and share your quantity and delivery province to ask for current pricing.'}</p>
+  </details>`;
+}
 for (const lang of ['tr','en']) {
   const file = lang === 'tr' ? 'index.html' : 'en/index.html';
   const title = lang === 'tr' ? 'Hidayeti Pirinç | Basmati Pirinç ve Toptan Teklif' : 'Hidayeti Pirinç | Basmati Rice Catalogue and Wholesale';
   const description = lang === 'tr' ? 'Hidayeti ve Buharı Basmati pirinç seçeneklerini 5, 10 ve 40 kg ambalajlarda inceleyin. Ürün bilgisi, güncel fiyat ve toptan teklif için WhatsApp’tan ulaşın.' : 'Explore Hidayeti and Buharı Basmati rice in 5, 10 and 40 kg packs. Ask about product details, current pricing and wholesale quotes on WhatsApp.';
   let html = replaceBlock(read(file), 'seo-head', meta({ title, description, route: lang === 'tr' ? '/' : '/en/', locale: lang === 'tr' ? 'tr_TR' : 'en_US', alternates: true, schema: [website, organization] }));
   html = replaceBlock(html, 'seo-catalogue', links(products, lang));
+  html = replaceBlock(html, 'seo-pack-guide', packGuide(lang));
   write(file, html);
 }
 
